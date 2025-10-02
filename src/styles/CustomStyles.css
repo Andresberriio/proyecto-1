@@ -1,0 +1,24 @@
+/* proyecto-1/src/styles/CustomStyles.css */
+
+/* Contenedor principal para cada página, lo convierte en una tarjeta */
+.page-container {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Efecto de "zoom" sutil en los botones al pasar el ratón */
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+}
+
+/* Pequeño ajuste a la tabla para que se vea más moderna */
+.table {
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden; /* Necesario para que el borde redondeado funcione */
+    border-radius: 8px; /* Bordes redondeados */
+}

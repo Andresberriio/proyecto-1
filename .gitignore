@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+# Archivos de entorno (para claves de API, contraseñas, etc.)
+.env
+.env.local
+.env.*.local

@@ -1,29 +1,37 @@
-import { Routes, Route } from "react-router-dom";
-import Layout from "./components/Layout";
+// proyecto-1/src/App.jsx
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Sidebar from './components/Sidebar';
+import AgregarProducto from './pages/AgregarProducto';
+import ModificarProducto from './pages/ModificarProducto';
+import EliminarProducto from './pages/EliminarProducto';
+import ListarProductos from './pages/ListarProductos';
 
-// Tus páginas
-import Calculadora from "./pages/Calculadora";
-import Estudiantes from "./pages/Estudiantes";
-import Tareas from "./pages/Tareas";
-import Divisas from "./pages/Divisas";
-import Clima from "./pages/Clima";
-
-
-export default function App() {
+function App() {
   return (
-    <Layout>
-      <Routes>
-        <Route path="calculadora" element={<Calculadora />} />
-        <Route path="estudiantes" element={<Estudiantes />} />
-        <Route path="tareas" element={<Tareas />} />
-        <Route path="divisas" element={<Divisas />} />
-        <Route path="clima" element={<Clima />} />
-      </Routes>
-    </Layout>
+    <Router>
+      <div style={{ display: 'flex' }}>
+        
+        {/* La barra lateral ahora está fija */}
+        <Sidebar />
+
+        {/* El contenido principal ahora tiene un margen a la izquierda */}
+        <main style={{ marginLeft: '250px', padding: '20px 40px', flex: '1' }}>
+          <Routes>
+            <Route path="/agregar-producto" element={<AgregarProducto />} />
+            <Route path="/modificar-producto" element={<ModificarProducto />} />
+            <Route path="/eliminar-producto" element={<EliminarProducto />} />
+            <Route path="/listar-productos" element={<ListarProductos />} />
+            <Route path="*" element={<Navigate to="/listar-productos" />} />
+          </Routes>
+        </main>
+        
+      </div>
+    </Router>
   );
 }
 
-
+export default App;
 
 
 
